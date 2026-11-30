@@ -1,0 +1,89 @@
+{
+  "id": "rvwTriage0000001",
+  "name": "Review Triage (Ollama)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "0b8d6f4e-1a51-4c55-9a51-6b1f6c1e0a01",
+      "name": "Review Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "5f3b2a7c-8d14-4e0b-9c62-2b7e1a9d4c11",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "review-triage",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "0b8d6f4e-1a51-4c55-9a51-6b1f6c1e0a02",
+      "name": "Prepare Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Read the review from the POST body and build the Ollama request.\nconst body = $json.body || {};\nconst text = String(body.text || '').trim();\nif (!text) {\n  throw new Error('Send JSON like {\"text\": \"your review\"}');\n}\n\nconst model = body.model || 'gemma3:1b';\n\nconst prompt = [\n  'You are a support assistant for an online store in Pakistan.',\n  'Classify the customer review below and write a short, polite reply (max 2 sentences).',\n  'sentiment: positive, neutral or negative.',\n  'category: delivery, product_quality, price, customer_service or other.',\n  'urgent: true only if the customer is angry, wants a refund, or the order is lost or damaged.',\n  '',\n  'Review: ' + text\n].join('\\n');\n\nreturn {\n  json: {\n    text,\n    ollamaRequest: {\n      model,\n      prompt,\n      stream: false,\n      options: { temperature: 0 },\n      format: {\n        type: 'object',\n        properties: {\n          sentiment: { type: 'string', enum: ['positive', 'neutral', 'negative'] },\n          category: { type: 'string', enum: ['delivery', 'product_quality', 'price', 'customer_service', 'other'] },\n          urgent: { type: 'boolean' },\n          summary: { type: 'string' },\n          reply: { type: 'string' }\n        },\n        required: ['sentiment', 'category', 'urgent', 'summary', 'reply']\n      }\n    }\n  }\n};"
+      }
+    },
+    {
+      "id": "0b8d6f4e-1a51-4c55-9a51-6b1f6c1e0a03",
+      "name": "Ask Ollama",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.ollamaRequest) }}",
+        "options": {
+          "timeout": 180000
+        }
+      }
+    },
+    {
+      "id": "0b8d6f4e-1a51-4c55-9a51-6b1f6c1e0a04",
+      "name": "Parse Answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 0],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Ollama returns the model's JSON as a string in `response`.\nconst raw = $json.response || '';\nlet ai = {};\ntry {\n  ai = JSON.parse(raw);\n} catch (e) {\n  ai = { summary: raw, reply: '' };\n}\n\nconst pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);\n\nreturn {\n  json: {\n    review: $('Prepare Prompt').item.json.text,\n    sentiment: pick(ai.sentiment, ['positive', 'neutral', 'negative'], 'neutral'),\n    category: pick(ai.category, ['delivery', 'product_quality', 'price', 'customer_service', 'other'], 'other'),\n    urgent: ai.urgent === true,\n    summary: String(ai.summary || '').trim(),\n    reply: String(ai.reply || '').trim(),\n    model: $json.model || $('Prepare Prompt').item.json.ollamaRequest.model,\n    seconds: $json.total_duration ? Math.round($json.total_duration / 1e8) / 10 : null\n  }\n};"
+      }
+    },
+    {
+      "id": "0b8d6f4e-1a51-4c55-9a51-6b1f6c1e0a05",
+      "name": "Send Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [960, 0],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Review Webhook": {
+      "main": [[{ "node": "Prepare Prompt", "type": "main", "index": 0 }]]
+    },
+    "Prepare Prompt": {
+      "main": [[{ "node": "Ask Ollama", "type": "main", "index": 0 }]]
+    },
+    "Ask Ollama": {
+      "main": [[{ "node": "Parse Answer", "type": "main", "index": 0 }]]
+    },
+    "Parse Answer": {
+      "main": [[{ "node": "Send Result", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {}
+}
