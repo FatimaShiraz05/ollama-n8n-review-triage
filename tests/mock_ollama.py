@@ -17,7 +17,6 @@ class Handler(BaseHTTPRequestHandler):
         answer = {
             "sentiment": "negative" if negative else "positive",
             "category": "delivery" if "late" in text else "product_quality",
-            "urgent": negative,
             "summary": "Mock summary of the review.",
             "reply": "Thank you for your feedback. We will look into it.",
         }

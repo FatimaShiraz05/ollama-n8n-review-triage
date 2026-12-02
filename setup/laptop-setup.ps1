@@ -48,7 +48,7 @@ Install-IfMissing 'Git'          'Git.Git'
 Install-IfMissing 'VS Code'      'Microsoft.VisualStudioCode'
 Install-IfMissing 'uv'           'astral-sh.uv'
 Install-IfMissing 'FFmpeg'       'Gyan.FFmpeg'
-Install-IfMissing 'Node.js LTS'  'OpenJS.NodeJS.LTS'
+# Node.js is not installed here: start-n8n.ps1 keeps its own copy of the version n8n needs.
 Add-Result 'NVIDIA driver / CUDA / flash-attn' 'Skip' 'No dedicated GPU'
 Refresh-Path
 

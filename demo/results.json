@@ -1,0 +1,78 @@
+{
+    "date":  "2026-12-03",
+    "model":  "gemma3:1b",
+    "results":  [
+                    {
+                        "review":  "Order 5 din late aaya aur box damaged tha. Refund chahiye!",
+                        "sentiment":  "negative",
+                        "sentiment_ok":  true,
+                        "category":  "delivery",
+                        "urgent":  true,
+                        "urgent_ok":  true,
+                        "reason":  "refund",
+                        "seconds":  14.1,
+                        "summary":  "The order was late and the box arrived damaged, understandably, and the customer is requesting a refund.",
+                        "reply":  "We sincerely apologize for the delay and damaged box. We’re looking into this immediately to ensure a better experience for you."
+                    },
+                    {
+                        "review":  "Great quality shirt, fitting bhi perfect hai. Will order again.",
+                        "sentiment":  "positive",
+                        "sentiment_ok":  true,
+                        "category":  "product_quality",
+                        "urgent":  false,
+                        "urgent_ok":  true,
+                        "reason":  null,
+                        "seconds":  10.8,
+                        "summary":  "The customer is very pleased with the quality and fit of the shirt.",
+                        "reply":  "We’re so glad you’re enjoying your new shirt! Thank you for your kind words."
+                    },
+                    {
+                        "review":  "Price thori zyada hai lekin product theek hai.",
+                        "sentiment":  "neutral",
+                        "sentiment_ok":  true,
+                        "category":  "price",
+                        "urgent":  false,
+                        "urgent_ok":  true,
+                        "reason":  null,
+                        "seconds":  11.7,
+                        "summary":  "The price is quite high, but the product is also good.",
+                        "reply":  "We understand you’re experiencing a price point that’s a bit higher than expected. We appreciate you letting us know!"
+                    },
+                    {
+                        "review":  "Parcel abhi tak nahi mila, 2 hafte ho gaye.",
+                        "sentiment":  "negative",
+                        "sentiment_ok":  true,
+                        "category":  "delivery",
+                        "urgent":  true,
+                        "urgent_ok":  true,
+                        "reason":  "parcel abhi tak nahi mila",
+                        "seconds":  12.6,
+                        "summary":  "The customer experienced a significant delay with the delivery, which is understandably frustrating.",
+                        "reply":  "We sincerely apologize for the delay and understand your disappointment. We’re looking into this to ensure a smoother delivery process for future customers."
+                    },
+                    {
+                        "review":  "I received the wrong size. Please exchange it.",
+                        "sentiment":  "negative",
+                        "sentiment_ok":  true,
+                        "category":  "delivery",
+                        "urgent":  true,
+                        "urgent_ok":  true,
+                        "reason":  "wrong size",
+                        "seconds":  12.4,
+                        "summary":  "The customer experienced a problem with the incorrect size, requiring an exchange, which is understandably frustrating.",
+                        "reply":  "We sincerely apologize for the error with the size and are happy to assist you with exchanging it. Please let us know your preferred method for the exchange."
+                    },
+                    {
+                        "review":  "Fast delivery and the staff were very helpful.",
+                        "sentiment":  "positive",
+                        "sentiment_ok":  true,
+                        "category":  "delivery",
+                        "urgent":  false,
+                        "urgent_ok":  true,
+                        "reason":  null,
+                        "seconds":  12.6,
+                        "summary":  "The customer highlights both the speed of delivery and the helpfulness of the staff, which is a positive experience.",
+                        "reply":  "We’re so glad to hear you appreciated the fast delivery and helpful staff! Thank you for your feedback."
+                    }
+                ]
+}
