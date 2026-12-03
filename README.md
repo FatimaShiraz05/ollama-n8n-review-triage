@@ -2,6 +2,8 @@
 
 **🔴 Live demo: [fatimashiraz05.github.io/ollama-n8n-review-triage](https://fatimashiraz05.github.io/ollama-n8n-review-triage/)** (recorded AI answers, and the urgency rules running live in your browser)
 
+![Live demo page](screenshots/demo.png)
+
 An n8n workflow that reads a customer review, sends it to a **local AI model (Gemma 3 1B via Ollama)** and returns a ready-to-use answer: sentiment, category, whether it is urgent, a one-line summary and a polite reply draft.
 
 Everything runs **on a normal laptop, on the CPU**. No GPU, no cloud API key and no per-message cost, and customer data never leaves the machine.
